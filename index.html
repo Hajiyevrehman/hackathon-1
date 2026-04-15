@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#FF5A8A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Roomi — Find your perfect roommate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ===== ONBOARDING ===== -->
+    <section id="onboarding" class="screen">
+      <div class="onboard-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+      </div>
+
+      <!-- Step 1: Welcome -->
+      <div class="onboard-step active" data-step="1">
+        <div class="onboard-hero">
+          <div class="brand-mark">
+            <span class="brand-emoji">🏡</span>
+          </div>
+          <h1 class="display">roomi</h1>
+          <p class="tagline">find your <em>perfect</em> roommate.<br>swipe. match. move in.</p>
+          <div class="hero-chips">
+            <span class="chip">🎓 students only</span>
+            <span class="chip">✨ verified vibes</span>
+            <span class="chip">💬 mutual matches</span>
+          </div>
+          <button class="btn-primary btn-large" data-next="2">Get started →</button>
+          <button class="btn-ghost" id="skip-onboard">skip for now</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Basic info -->
+      <div class="onboard-step" data-step="2">
+        <div class="onboard-header">
+          <button class="btn-back" data-back="1">←</button>
+          <div class="progress-dots">
+            <span class="dot active"></span>
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+        <h2>first, the basics</h2>
+        <p class="muted">this is what people will see on your card</p>
+
+        <div class="form">
+          <label class="field">
+            <span class="label">name</span>
+            <input type="text" id="onboard-name" placeholder="Alex" maxlength="20">
+          </label>
+          <div class="row">
+            <label class="field flex-1">
+              <span class="label">age</span>
+              <input type="number" id="onboard-age" placeholder="20" min="17" max="40">
+            </label>
+            <label class="field flex-1">
+              <span class="label">year</span>
+              <select id="onboard-year">
+                <option value="Freshman">Freshman</option>
+                <option value="Sophomore">Sophomore</option>
+                <option value="Junior" selected>Junior</option>
+                <option value="Senior">Senior</option>
+                <option value="Grad">Grad</option>
+                <option value="Transfer">Transfer</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span class="label">major</span>
+            <input type="text" id="onboard-major" placeholder="Computer Science" maxlength="32">
+          </label>
+          <label class="field">
+            <span class="label">school</span>
+            <input type="text" id="onboard-school" placeholder="UCSD" maxlength="32">
+          </label>
+        </div>
+
+        <button class="btn-primary btn-large onboard-next" data-next="3">next →</button>
+      </div>
+
+      <!-- Step 3: Lifestyle -->
+      <div class="onboard-step" data-step="3">
+        <div class="onboard-header">
+          <button class="btn-back" data-back="2">←</button>
+          <div class="progress-dots">
+            <span class="dot active"></span>
+            <span class="dot active"></span>
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+        <h2>your lifestyle ✨</h2>
+        <p class="muted">don't worry, nothing's set in stone</p>
+
+        <div class="form">
+          <div class="field">
+            <span class="label">sleep schedule</span>
+            <div class="option-grid" data-field="sleepSchedule">
+              <button class="option" data-value="early-bird">
+                <span class="option-emoji">🌅</span>
+                <span class="option-label">early bird</span>
+                <span class="option-sub">in bed by 11</span>
+              </button>
+              <button class="option" data-value="flexible">
+                <span class="option-emoji">🌤️</span>
+                <span class="option-label">flexible</span>
+                <span class="option-sub">depends on the day</span>
+              </button>
+              <button class="option" data-value="night-owl">
+                <span class="option-emoji">🌙</span>
+                <span class="option-label">night owl</span>
+                <span class="option-sub">up past 1am</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">cleanliness <span class="label-sub" id="clean-val">neat</span></span>
+            <input type="range" id="onboard-clean" min="1" max="5" value="4" class="slider">
+            <div class="slider-ticks">
+              <span>chill</span>
+              <span>average</span>
+              <span>spotless</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">social vibe</span>
+            <div class="option-grid" data-field="socialVibe">
+              <button class="option" data-value="homebody">
+                <span class="option-emoji">🍵</span>
+                <span class="option-label">homebody</span>
+              </button>
+              <button class="option" data-value="balanced">
+                <span class="option-emoji">🎧</span>
+                <span class="option-label">balanced</span>
+              </button>
+              <button class="option" data-value="social">
+                <span class="option-emoji">🎉</span>
+                <span class="option-label">social butterfly</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-large onboard-next" data-next="4">next →</button>
+      </div>
+
+      <!-- Step 4: Budget + preferences -->
+      <div class="onboard-step" data-step="4">
+        <div class="onboard-header">
+          <button class="btn-back" data-back="3">←</button>
+          <div class="progress-dots">
+            <span class="dot active"></span>
+            <span class="dot active"></span>
+            <span class="dot active"></span>
+            <span class="dot active"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+        <h2>the logistics 💸</h2>
+        <p class="muted">be real — it saves everyone's time</p>
+
+        <div class="form">
+          <div class="field">
+            <span class="label">budget per month <span class="label-sub" id="budget-val">$800 – $1,400</span></span>
+            <div class="dual-slider">
+              <input type="range" id="budget-min" min="400" max="3000" step="50" value="800">
+              <input type="range" id="budget-max" min="400" max="3000" step="50" value="1400">
+              <div class="track"><div class="track-fill" id="budget-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">move-in</span>
+            <div class="option-grid-3" data-field="moveIn">
+              <button class="option" data-value="asap">asap</button>
+              <button class="option" data-value="this-month">this month</button>
+              <button class="option" data-value="next-month">next month</button>
+              <button class="option" data-value="fall">fall quarter</button>
+              <button class="option" data-value="winter">winter</button>
+              <button class="option" data-value="flexible">flexible</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">deal breakers?</span>
+            <div class="toggle-grid">
+              <label class="toggle-chip"><input type="checkbox" data-dealbreaker="smoking"><span>🚭 no smoking</span></label>
+              <label class="toggle-chip"><input type="checkbox" data-dealbreaker="pets"><span>🐾 no pets</span></label>
+              <label class="toggle-chip"><input type="checkbox" data-dealbreaker="party"><span>🎉 quiet home</span></label>
+              <label class="toggle-chip"><input type="checkbox" data-dealbreaker="guests"><span>👥 no overnight guests</span></label>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-large onboard-next" data-next="5">next →</button>
+      </div>
+
+      <!-- Step 5: Vibe tags + socials + bio -->
+      <div class="onboard-step" data-step="5">
+        <div class="onboard-header">
+          <button class="btn-back" data-back="4">←</button>
+          <div class="progress-dots">
+            <span class="dot active"></span>
+            <span class="dot active"></span>
+            <span class="dot active"></span>
+            <span class="dot active"></span>
+            <span class="dot active"></span>
+          </div>
+        </div>
+        <h2>your vibe 🌈</h2>
+        <p class="muted">pick up to 6 — helps with matching</p>
+
+        <div class="tag-picker" id="tag-picker"></div>
+
+        <div class="form" style="margin-top: 24px">
+          <label class="field">
+            <span class="label">bio <span class="label-sub"><span id="bio-count">0</span>/160</span></span>
+            <textarea id="onboard-bio" maxlength="160" placeholder="matcha girlie, weekend hiker, will make you coffee in the morning ☕" rows="3"></textarea>
+          </label>
+
+          <label class="field">
+            <span class="label">instagram <span class="label-sub">optional</span></span>
+            <div class="prefix-input">
+              <span class="prefix">@</span>
+              <input type="text" id="onboard-ig" placeholder="your.handle" maxlength="30">
+            </div>
+          </label>
+
+          <div class="field">
+            <span class="label">pick a vibe color</span>
+            <div class="gradient-picker" id="gradient-picker"></div>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-large" id="finish-onboard">let's go ✨</button>
+      </div>
+    </section>
+
+    <!-- ===== MAIN APP ===== -->
+    <div id="main-app" class="hidden">
+
+      <!-- Top bar -->
+      <header class="top-bar" id="top-bar">
+        <div class="top-brand">
+          <span class="top-logo">roomi</span>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="filter-btn" aria-label="Filters">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M6 12h12M10 18h4" stroke-linecap="round"/></svg>
+          </button>
+          <button class="icon-btn" id="search-btn" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- DISCOVER VIEW -->
+      <section id="discover-view" class="view active">
+        <div class="card-stack" id="card-stack"></div>
+        <div class="empty-stack hidden" id="empty-stack">
+          <div class="empty-illo">🌸</div>
+          <h3>you've seen everyone!</h3>
+          <p class="muted">check back later for new faces, or loosen your filters</p>
+          <button class="btn-primary" id="reset-stack">reset stack</button>
+        </div>
+        <div class="action-bar" id="action-bar">
+          <button class="action-btn action-rewind" id="act-rewind" aria-label="Rewind">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7v6h6M3.51 13A9 9 0 1 0 6 5.3L3 8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="action-btn action-pass" id="act-pass" aria-label="Pass">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg>
+          </button>
+          <button class="action-btn action-super" id="act-super" aria-label="Super like">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.9 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>
+          </button>
+          <button class="action-btn action-like" id="act-like" aria-label="Like">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5-8-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-8 11-8 11z"/></svg>
+          </button>
+          <button class="action-btn action-boost" id="act-boost" aria-label="Boost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- MATCHES VIEW -->
+      <section id="matches-view" class="view">
+        <div class="matches-header">
+          <h2>matches</h2>
+          <div class="match-tabs">
+            <button class="match-tab active" data-tab="new">new</button>
+            <button class="match-tab" data-tab="chats">chats</button>
+            <button class="match-tab" data-tab="likes">likes you</button>
+          </div>
+        </div>
+        <div class="match-content" id="match-content"></div>
+      </section>
+
+      <!-- PROFILE VIEW -->
+      <section id="profile-view" class="view">
+        <div class="profile-header" id="me-header">
+          <!-- filled by JS -->
+        </div>
+        <div class="profile-body" id="me-body">
+          <!-- filled by JS -->
+        </div>
+      </section>
+
+      <!-- Bottom nav -->
+      <nav class="bottom-nav">
+        <button class="nav-btn active" data-view="discover">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h6v6H5zM13 3h6v6h-6zM5 11h6v10H5zM13 11h6v10h-6z" stroke-linejoin="round"/></svg>
+          <span>discover</span>
+        </button>
+        <button class="nav-btn" data-view="matches">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-5-8-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-8 11-8 11z" stroke-linejoin="round"/></svg>
+          <span>matches</span>
+          <span class="nav-badge hidden" id="match-badge">0</span>
+        </button>
+        <button class="nav-btn" data-view="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+          <span>me</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ===== MODALS & FULL-SCREEN VIEWS ===== -->
+
+    <!-- Match modal -->
+    <div id="match-modal" class="modal hidden">
+      <div class="match-bg">
+        <div class="match-blob b1"></div>
+        <div class="match-blob b2"></div>
+      </div>
+      <div class="match-content-inner">
+        <div class="confetti" id="confetti"></div>
+        <h1 class="match-title">it's a match! 💖</h1>
+        <p class="match-sub" id="match-sub">you and <span id="match-name">Maya</span> both liked each other</p>
+        <div class="match-avatars">
+          <div class="match-avatar" id="match-me-ava"></div>
+          <div class="match-heart">💕</div>
+          <div class="match-avatar" id="match-them-ava"></div>
+        </div>
+        <div class="match-compatibility" id="match-compat"></div>
+        <div class="match-actions">
+          <button class="btn-primary btn-large" id="match-send">send a message</button>
+          <button class="btn-ghost" id="match-keep">keep swiping</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter modal -->
+    <div id="filter-modal" class="modal hidden">
+      <div class="sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <h2>filters</h2>
+          <button class="link" id="filter-reset">reset</button>
+        </div>
+        <div class="sheet-body">
+          <div class="field">
+            <span class="label">max budget <span class="label-sub" id="filter-budget-val">$2,000</span></span>
+            <input type="range" id="filter-budget" min="500" max="3000" step="50" value="2000" class="slider">
+          </div>
+
+          <div class="field">
+            <span class="label">sleep schedule</span>
+            <div class="pill-group" data-filter="sleepSchedule">
+              <button class="pill active" data-value="any">any</button>
+              <button class="pill" data-value="early-bird">🌅 early</button>
+              <button class="pill" data-value="flexible">🌤️ flex</button>
+              <button class="pill" data-value="night-owl">🌙 night</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">cleanliness (min)</span>
+            <div class="pill-group" data-filter="cleanlinessMin">
+              <button class="pill active" data-value="1">any</button>
+              <button class="pill" data-value="3">tidy+</button>
+              <button class="pill" data-value="4">neat+</button>
+              <button class="pill" data-value="5">spotless</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">smoking</span>
+            <div class="pill-group" data-filter="smoking">
+              <button class="pill active" data-value="any">any</button>
+              <button class="pill" data-value="no">🚭 no</button>
+              <button class="pill" data-value="yes">🚬 ok</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">pets</span>
+            <div class="pill-group" data-filter="pets">
+              <button class="pill active" data-value="any">any</button>
+              <button class="pill" data-value="yes">🐾 ok</button>
+              <button class="pill" data-value="no">no pets</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">gender</span>
+            <div class="pill-group" data-filter="gender">
+              <button class="pill active" data-value="any">any</button>
+              <button class="pill" data-value="woman">women</button>
+              <button class="pill" data-value="man">men</button>
+              <button class="pill" data-value="nonbinary">nonbinary</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">min compatibility <span class="label-sub" id="filter-compat-val">50%</span></span>
+            <input type="range" id="filter-compat" min="0" max="100" step="5" value="50" class="slider">
+          </div>
+        </div>
+        <div class="sheet-footer">
+          <button class="btn-primary btn-large" id="filter-apply">show <span id="filter-count">—</span> roomies</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search overlay -->
+    <div id="search-view" class="modal hidden">
+      <div class="search-top">
+        <button class="icon-btn" id="search-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg>
+        </button>
+        <input type="text" id="search-input" placeholder="search by name, school, major, vibe…" autocomplete="off">
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+
+    <!-- Profile detail (full screen) -->
+    <div id="profile-detail" class="full-screen hidden">
+      <button class="close-btn" id="detail-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-7 6 7 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="detail-scroll" id="detail-scroll"></div>
+      <div class="detail-actions" id="detail-actions"></div>
+    </div>
+
+    <!-- Chat view (full screen) -->
+    <div id="chat-view" class="full-screen hidden">
+      <header class="chat-header" id="chat-header"></header>
+      <div class="chat-messages" id="chat-messages"></div>
+      <div class="chat-quick" id="chat-quick"></div>
+      <form class="chat-input-form" id="chat-form">
+        <input type="text" id="chat-input" placeholder="type a message…" autocomplete="off">
+        <button type="submit" class="chat-send" aria-label="Send">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- Edit profile -->
+    <div id="edit-profile" class="full-screen hidden">
+      <header class="edit-header">
+        <button class="icon-btn" id="edit-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg>
+        </button>
+        <h3>edit profile</h3>
+        <button class="link" id="edit-save">save</button>
+      </header>
+      <div class="edit-body" id="edit-body"></div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
